@@ -1,0 +1,41 @@
+# Default configuration for self-supervised RL training
+
+# Algorithm settings
+algorithm: "predictive"  # Options: predictive, contrastive, curl
+learning_rate: 0.001
+batch_size: 64
+hidden_dim: 256
+representation_dim: 128
+
+# Environment settings
+env_name: "CartPole-v1"
+max_episodes: 1000
+max_steps_per_episode: 500
+
+# Buffer settings
+buffer_size: 100000
+update_frequency: 4
+
+# Training settings
+seed: 42
+device: "auto"  # Options: auto, cpu, cuda, mps
+
+# Logging settings
+log_dir: "./logs"
+save_dir: "./checkpoints"
+experiment_name: "ssl_rl_experiment"
+use_wandb: false
+wandb_project: "self-supervised-rl"
+
+# Safety settings
+max_wall_clock_time: 3600.0  # 1 hour
+safety_threshold: 1.0
+
+# Evaluation settings
+eval_frequency: 100
+eval_episodes: 10
+final_eval_episodes: 50
+
+# Checkpoint settings
+checkpoint_frequency: 500
+save_final_model: true

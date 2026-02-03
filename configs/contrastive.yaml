@@ -1,0 +1,42 @@
+# Configuration for contrastive RL experiments
+
+# Algorithm settings
+algorithm: "contrastive"
+learning_rate: 0.001
+batch_size: 64
+hidden_dim: 256
+representation_dim: 128
+temperature: 0.1
+
+# Environment settings
+env_name: "CartPole-v1"
+max_episodes: 2000
+max_steps_per_episode: 500
+
+# Buffer settings
+buffer_size: 100000
+update_frequency: 4
+
+# Training settings
+seed: 42
+device: "auto"
+
+# Logging settings
+log_dir: "./logs"
+save_dir: "./checkpoints"
+experiment_name: "contrastive_rl"
+use_wandb: true
+wandb_project: "self-supervised-rl"
+
+# Safety settings
+max_wall_clock_time: 7200.0  # 2 hours
+safety_threshold: 1.0
+
+# Evaluation settings
+eval_frequency: 100
+eval_episodes: 10
+final_eval_episodes: 50
+
+# Checkpoint settings
+checkpoint_frequency: 500
+save_final_model: true
